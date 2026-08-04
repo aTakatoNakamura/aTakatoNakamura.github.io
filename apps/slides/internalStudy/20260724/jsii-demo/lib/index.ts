@@ -9,16 +9,14 @@ export interface GreeterProps {
  * TypeScript で1回書けば、jsii 経由で Python などから使えるクラス。
  */
 export class Greeter {
-  private readonly greetee: string;
-
-  public constructor(props: GreeterProps) {
-    this.greetee = props.greetee;
-  }
-
   /**
-   * 挨拶文を返す。
+   * Greets the designated person.
+   *
+   * @param name the person to greet.
+   *
+   * @returns a greeting.
    */
-  public greet(): string {
-    return `Hello, ${this.greetee}!`;
+  public greet(name: string) {
+    return `Hello, ${name}!`;
   }
 }

@@ -6,5 +6,5 @@
 
 from hello_jsii import Greeter
 
-greeter = Greeter(greetee="Python")
-print(greeter.greet())  # => Hello, Python!
+greeter = Greeter()
+print(greeter.greet("Python"))  # => Hello, Python!
