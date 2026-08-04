@@ -1,0 +1,3 @@
+# Slidev のスライド毎 frontmatter (---\nlayout: xxx\n---) を
+# Prettier が setext 見出しと誤認して壊すため除外する
+apps/slides/**/slides.md

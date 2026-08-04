@@ -41,9 +41,24 @@ python example.py                                           # => Hello, Python!
 > グローバル環境に `hello-jsii` / `jsii` などが入る。実験用途向け。
 > 消すには `python -m pip uninstall hello-jsii jsii attrs cattrs typeguard publication`。
 
+### TS を直して作り直したとき（`--force-reinstall`）
+
+`lib/index.ts` を変更して `npm run build && npm run package` し直しても、
+バージョン（`0.1.0`）が同じままだと pip は「もう入っている」と判断してスキップする。
+その場合は `--force-reinstall` で入れ直す（`--no-deps` は依存を入れ直さず速くするため）。
+
+```bash
+npm run build && npm run package
+pip install --force-reinstall --no-deps dist/python/hello_jsii-0.1.0-py3-none-any.whl
+python example.py                                           # => Hello, Python!
+```
+
+> `--force-reinstall` を付けずに動かすと、**変更前の挙動のまま**になって混乱しやすい。
+> （毎回 `package.json` の `version` を上げるなら `--force-reinstall` は不要。）
+
 ## 3. 仕組みのポイント
 
 - `pip install` した wheel に**ロジックは無い**（薄いプロキシ + 本物の JS がバンドルされている）
-- `Greeter(...)` / `.greet()` を呼ぶと、依存の `jsii` Python ランタイムが**裏で Node.js を起動**し、
+- `Greeter().greet("Python")` を呼ぶと、依存の `jsii` Python ランタイムが**裏で Node.js を起動**し、
   JSON で「作れ」「呼べ」を伝えて本物を実行 → 結果を返す
 - そのため Python 単体では動かず、**Node.js が実行環境に必要**
