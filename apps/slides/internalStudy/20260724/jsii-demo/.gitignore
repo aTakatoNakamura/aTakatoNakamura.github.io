@@ -1,0 +1,12 @@
+# dependencies
+node_modules/
+.venv/
+
+# jsii / tsc build outputs
+dist/
+*.js
+*.d.ts
+*.tsbuildinfo
+.jsii
+.npmignore
+tsconfig.json

@@ -1,0 +1,32 @@
+{
+  "name": "hello-jsii",
+  "version": "0.1.0",
+  "description": "jsii demo: write TypeScript once, use it from Python",
+  "license": "MIT",
+  "author": {
+    "name": "Takato Nakamura"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aTakatoNakamura/aTakatoNakamura.github.io.git"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "build": "jsii",
+    "package": "jsii-pacmak"
+  },
+  "jsii": {
+    "outdir": "dist",
+    "targets": {
+      "python": {
+        "distName": "hello-jsii",
+        "module": "hello_jsii"
+      }
+    }
+  },
+  "devDependencies": {
+    "jsii": "^6",
+    "jsii-pacmak": "^1"
+  }
+}
