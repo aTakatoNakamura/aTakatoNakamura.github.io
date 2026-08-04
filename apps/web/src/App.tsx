@@ -22,6 +22,11 @@ function App() {
               2025/12/17 TSKaigi HokurikuでLT登壇してきた話
             </a>
           </li>
+          <li>
+            <a href="/slides/jsii" target="_blank">
+              2026/08 CDKが多言語で使用できる仕組み
+            </a>
+          </li>
         </ul>
       </section>
     </main>

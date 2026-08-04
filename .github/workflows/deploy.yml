@@ -33,12 +33,20 @@ jobs:
           npm ci
           npm run build -- --base /slides/20251217
 
+      - name: Build jsii slides
+        run: |
+          cd apps/slides/internalStudy/jsii
+          npm ci
+          npm run build -- --base /slides/jsii
+
       - name: Prepare deployment directory
         run: |
           mkdir -p deploy
           cp -r apps/web/dist/* deploy/
           mkdir -p deploy/slides/20251217
           cp -r apps/slides/internalStudy/20251217/dist/* deploy/slides/20251217/
+          mkdir -p deploy/slides/jsii
+          cp -r apps/slides/internalStudy/jsii/dist/* deploy/slides/jsii/
           touch deploy/.nojekyll
 
       - name: Deploy to gh-pages
