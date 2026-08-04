@@ -47,10 +47,18 @@ python example.py                                           # => Hello, Python!
 バージョン（`0.1.0`）が同じままだと pip は「もう入っている」と判断してスキップする。
 その場合は `--force-reinstall` で入れ直す（`--no-deps` は依存を入れ直さず速くするため）。
 
+**どの環境に入れ直すかは「叩いた pip がどれか」で決まる**ので、対象を明示するのが安全:
+
 ```bash
 npm run build && npm run package
-pip install --force-reinstall --no-deps dist/python/hello_jsii-0.1.0-py3-none-any.whl
-python example.py                                           # => Hello, Python!
+
+# venv に入れ直す（方法 A）: venv の pip を直接指定
+./.venv/bin/pip install --force-reinstall --no-deps dist/python/hello_jsii-0.1.0-py3-none-any.whl
+./.venv/bin/python example.py                              # => Hello, Python!
+
+# 今の Python に入れ直す（方法 B）
+python -m pip install --force-reinstall --no-deps dist/python/hello_jsii-0.1.0-py3-none-any.whl
+python example.py                                          # => Hello, Python!
 ```
 
 > `--force-reinstall` を付けずに動かすと、**変更前の挙動のまま**になって混乱しやすい。
