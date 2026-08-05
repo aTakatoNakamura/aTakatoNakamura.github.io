@@ -1,9 +1,19 @@
 ---
 routerMode: hash
 theme: seriph
+colorSchema: dark
 title: CDKが多言語で使用できる仕組み
 info: |
   社内勉強会 2026/08/XX
+seoMeta:
+  ogTitle: CDKが多言語で使用できる仕組み
+  ogDescription: TypeScript で書かれた AWS CDK が、なぜ Python や Go でも書けるのか —— jsii の仕組み
+  ogImage: https://atakatonakamura.github.io/slides/jsii/og-image.png
+  ogUrl: https://atakatonakamura.github.io/slides/jsii/
+  twitterCard: summary_large_image
+  twitterTitle: CDKが多言語で使用できる仕組み
+  twitterDescription: TypeScript で書かれた AWS CDK が、なぜ Python や Go でも書けるのか —— jsii の仕組み
+  twitterImage: https://atakatonakamura.github.io/slides/jsii/og-image.png
 class: text-center
 drawings:
   persist: false
@@ -329,7 +339,7 @@ layout: section
 
 TypeScript で書いて、多言語パッケージを生成する
 
-[demoコード](https://github.com/aTakatoNakamura/aTakatoNakamura.github.io/tree/main/apps/slides/internalStudy/20260724/jsii-demo)
+[demoコード](https://github.com/aTakatoNakamura/aTakatoNakamura.github.io/tree/main/apps/slides/internalStudy/jsii/jsii-demo)
 
 ---
 

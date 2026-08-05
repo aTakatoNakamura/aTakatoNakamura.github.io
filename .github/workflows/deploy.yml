@@ -36,7 +36,7 @@ jobs:
       - name: Build jsii slides
         run: |
           cd apps/slides/internalStudy/jsii
-          npm ci
+          npm ci --omit=dev   # playwright-chromium(OG画像生成用)はCIでは不要
           npm run build -- --base /slides/jsii
 
       - name: Prepare deployment directory

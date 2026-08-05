@@ -6,6 +6,7 @@
     "dev": "slidev",
     "build": "slidev build",
     "export": "slidev export",
+    "og": "slidev export slides.md --range 1 --format png --dark true --output .og-tmp && mv .og-tmp/1.png public/og-image.png && rm -rf .og-tmp",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -16,5 +17,8 @@
     "@slidev/cli": "^52.15.2",
     "@slidev/theme-default": "^0.25.0",
     "@slidev/theme-seriph": "^0.25.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.62.1"
   }
 }
