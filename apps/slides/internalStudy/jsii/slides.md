@@ -68,7 +68,7 @@ CDK の実体は、**AWS のリソースを表すクラス群のライブラリ*
 
 ---
 
-# 同じ CDK が、多言語で書ける
+# 多言語で書ける
 
 <div class="grid grid-cols-2 gap-4 mt-4 text-sm">
 
@@ -106,12 +106,63 @@ new Bucket(this, "MyBucket", new BucketProps {
 
 <div class="mt-6 text-lg">
 
-- [AWS CDK](https://github.com/aws/aws-cdk) 本体は **TypeScript のみ**で実装されている
-- 本体は1つ。なのにさまざまな言語で書ける —— これを可能にしているのが **jsii**
+- 同じ Bucket を、それぞれの言語の書き味で書ける
+- では —— この CDK、そもそも**何の言語で実装**されている？
 
 </div>
 
 </v-click>
+
+---
+
+# CDK は何の言語で実装されている？
+
+<v-click>
+
+<div class="mt-8 text-center text-5xl font-bold">
+
+TypeScript のみ
+
+</div>
+
+</v-click>
+
+<v-clicks>
+
+<div class="mt-10 text-lg">
+
+- Python 版も Go 版も、**ロジックは持っていない**
+- あるのは **TypeScript の実装ひとつ**だけ
+- それを多言語で使えるようにしているのが **jsii**
+
+</div>
+
+</v-clicks>
+
+---
+
+# なぜ TypeScript 1つで多言語提供？（経緯）
+
+<div class="text-sm opacity-70 mt-1">
+
+jsii 開発者 Romain Marcadier の「Why jsii?」で語られている経緯
+
+</div>
+
+<v-clicks>
+
+- AWS SDK の経験から「**各言語で手書きするとスケールしない**」と分かっていた
+- CDK は数千のリソースに高品質な抽象化を提供したい → 全言語で手書き・保守は非現実的
+- 方針：「**1つの言語で書き、他言語のバインディングを生成する**」 → これが **jsii**
+- TypeScript を選んだ理由：JS の普及 × **静的型情報**（Java など静的型言語のバインディング生成に必要）
+
+</v-clicks>
+
+<div class="text-xs opacity-50 mt-6">
+
+出典: [Why jsii?（Romain Marcadier, 2022）](https://romainmuller.dev/posts/2022-10-03/)
+
+</div>
 
 ---
 
