@@ -24,7 +24,7 @@ function App() {
           </li>
           <li>
             <a href="/slides/jsii" target="_blank">
-              2026/08 CDKが多言語で使用できる仕組み
+              2026/08/19 CDKが多言語で使用できる仕組み
             </a>
           </li>
         </ul>
