@@ -2,6 +2,8 @@
 routerMode: hash
 theme: seriph
 colorSchema: dark
+htmlAttrs:
+  lang: ja
 title: CDKが多言語で使用できる仕組み
 info: |
   社内勉強会 2026/08/XX
