@@ -108,8 +108,7 @@ new Bucket(this, "MyBucket", new BucketProps {
 
 <div class="mt-6 text-lg">
 
-- 同じ Bucket を、それぞれの言語の書き味で書ける
-- では —— この CDK、そもそも**何の言語で実装**されている？
+では —— この CDK、そもそも**何の言語で実装**されている？
 
 </div>
 
@@ -283,7 +282,7 @@ API の"設計図"を JSON で書き出す
 
 <div class="mt-4 text-lg">
 
-ロジックは入っていない。API の**「形」だけ**が入っている。
+ロジックは入っていない。API の **「形」だけ** が入っている。
 
 </div>
 
@@ -351,7 +350,6 @@ layout: section
 
 <v-clicks>
 
-- 生成パッケージは、その言語用の**ランタイムクライアント**に依存している
 - 初回呼び出し時、クライアントが **Node.js の子プロセス**（jsii kernel）を起動する
 - ホスト言語（Python / Go / JVM / .NET）と kernel が **JSON メッセージ**で会話する
 
