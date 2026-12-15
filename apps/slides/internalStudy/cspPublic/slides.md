@@ -6,7 +6,7 @@ htmlAttrs:
   lang: ja
 title: その CSP、ちゃんと効いてる？
 info: |
-  社内勉強会
+  社内勉強会 2026/12/09
 seoMeta:
   ogTitle: その CSP、ちゃんと効いてる？
   ogDescription: CSP の基本と、今の書き方（Strict CSP）をクイズで確認する

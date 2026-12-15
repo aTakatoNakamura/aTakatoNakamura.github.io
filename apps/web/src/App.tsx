@@ -29,7 +29,7 @@ function App() {
           </li>
           <li>
             <a href="/slides/csp" target="_blank">
-              その CSP、ちゃんと効いてる？
+              2026/12/09 その CSP、ちゃんと効いてる？
             </a>
           </li>
         </ul>
