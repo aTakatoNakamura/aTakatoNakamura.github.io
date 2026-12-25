@@ -96,7 +96,6 @@ export function create(canvas: HTMLCanvasElement, options: VariantOptions): Vari
     const { text, color, background } = SCREENS[index]
     screen.set(text, color, background)
   }
-  kit.clickable(screenGroup, () => options.onSelect((selected + 1) % SCREENS.length))
 
   kit.start((dt, time) => {
     sets.forEach((set, i) => {
