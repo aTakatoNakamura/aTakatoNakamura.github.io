@@ -134,7 +134,6 @@ export default function VariantPage({ id }: { id: string }) {
         <section>
           <div className="copy">
             <h1>Takato Nakamura</h1>
-            {status !== 'failed' && <p className="hint">{variant.hint}</p>}
             {id === 'desk' ? (
               <AboutList selected={selected} onSelect={setSelected} />
             ) : (
