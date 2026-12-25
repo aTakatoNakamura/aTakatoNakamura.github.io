@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { BLUE, INK, RED, YELLOW, createKit, type Kit, type VariantHandle, type VariantOptions } from './kit'
 import { pipeOperator, tsuzumiGate } from './props'
+import { violinOnStand } from './violin'
 
 /** 選んだ項目に合わせてPCに映す文字。並びは about.ts と対応 */
 const SCREENS = [
@@ -8,81 +9,6 @@ const SCREENS = [
   { text: ['TypeScript', 'React / Next.js', 'AWS'], color: '#ffffff', background: BLUE },
   { text: ['value', '|> play'], color: INK, background: '#ffd95c' },
 ]
-
-/** スタンドに立てたバイオリンと弓。底が y=0、高さ約3.3 */
-function violin(kit: Kit, parent: THREE.Object3D) {
-  const root = kit.group(parent)
-  const black = kit.solid('#1d1a1c', 0.4)
-  const varnish = kit.solid('#a5401a', 0.22)
-  const maple = kit.solid('#c9793a', 0.35)
-
-  kit.add(new THREE.CylinderGeometry(0.75, 0.82, 0.1, 40), black, root, 0, 0.05)
-  kit.add(new THREE.CylinderGeometry(0.05, 0.05, 2.3, 12), black, root, 0, 1.2, -0.3)
-  const body = kit.group(root, 0, 0.28, 0)
-  body.rotation.x = -0.1
-  for (const x of [-0.24, 0.24]) {
-    kit.add(kit.box(0.09, 0.09, 0.6, 0.03), black, root, x, 0.27, 0)
-  }
-
-  // 胴: 右半分の輪郭を左右に写す
-  const half = [
-    [0, 0], [0.32, 0.03], [0.56, 0.2], [0.61, 0.45], [0.5, 0.68], [0.47, 0.76],
-    [0.36, 0.88], [0.35, 1.02], [0.45, 1.14], [0.49, 1.34], [0.42, 1.58], [0.22, 1.72], [0, 1.75],
-  ].map(([x, y]) => new THREE.Vector2(x, y))
-  const outline = [...half, ...half.slice(1, -1).reverse().map((p) => new THREE.Vector2(-p.x, p.y))]
-  const shape = new THREE.Shape(new THREE.SplineCurve([...outline, outline[0]]).getPoints(120))
-  const slab = (scale: number, depth: number, z: number, material: THREE.Material) => {
-    const geometry = new THREE.ExtrudeGeometry(shape, {
-      depth,
-      bevelSize: 0.035,
-      bevelThickness: 0.035,
-      bevelSegments: 4,
-      curveSegments: 60,
-    })
-    const mesh = kit.add(geometry, material, body, 0, (1 - scale) * 0.86, z)
-    mesh.scale.set(scale, scale, 1)
-  }
-  slab(0.95, 0.2, -0.1, maple)
-  slab(1, 0.02, 0.12, varnish)
-
-  // ネック・指板・渦巻き
-  kit.add(kit.box(0.17, 1.2, 0.13, 0.04), maple, body, 0, 2.2, 0.1)
-  kit.add(kit.box(0.2, 1.75, 0.07, 0.03), black, body, 0, 1.92, 0.24)
-  kit.add(kit.box(0.17, 0.42, 0.17, 0.05), maple, body, 0, 2.95, 0.1)
-  const scroll = kit.add(new THREE.TorusGeometry(0.1, 0.06, 12, 24), maple, body, 0, 3.2, 0.1)
-  scroll.rotation.y = Math.PI / 2
-  ;[2.84, 2.93, 3.02, 3.11].forEach((y, i) => {
-    const side = i % 2 ? 1 : -1
-    const peg = kit.add(new THREE.CylinderGeometry(0.045, 0.025, 0.26, 10), black, body, side * 0.17, y, 0.1)
-    peg.rotation.z = -side * (Math.PI / 2)
-  })
-  // 緒止め・駒・あご当て・f字孔・弦
-  kit.add(kit.box(0.2, 0.5, 0.05, 0.02), black, body, 0, 0.33, 0.24)
-  kit.add(kit.box(0.34, 0.05, 0.13, 0.02), '#ecc58c', body, 0, 0.78, 0.23)
-  const chin = kit.add(new THREE.SphereGeometry(0.22, 24, 16), black, body, -0.3, 0.17, 0.2)
-  chin.scale.set(1, 0.75, 0.3)
-  for (const side of [-1, 1]) {
-    const hole = kit.group(body, side * 0.26, 0.82, 0.182)
-    hole.rotation.z = side * 0.16
-    kit.add(kit.box(0.028, 0.3, 0.012, 0.004), black, hole)
-    for (const end of [-1, 1]) {
-      kit.add(new THREE.SphereGeometry(0.032, 10, 8), black, hole, end * -0.025, end * 0.16).scale.z = 0.3
-    }
-  }
-  const string = new THREE.MeshStandardMaterial({ color: '#f2f2f2', metalness: 0.6, roughness: 0.3 })
-  for (const x of [-0.06, -0.02, 0.02, 0.06]) {
-    kit.add(new THREE.CylinderGeometry(0.006, 0.006, 2.3, 5), string, body, x, 1.68, 0.3)
-  }
-
-  // 弓はスタンドに立てかける
-  const bow = kit.group(root, 0.86, 0.08, 0.1)
-  bow.rotation.z = 0.1
-  kit.add(new THREE.CylinderGeometry(0.03, 0.035, 3, 10), '#5b2a14', bow, 0, 1.5)
-  kit.add(kit.box(0.02, 2.75, 0.07, 0.005), '#fbf6ea', bow, -0.11, 1.5)
-  kit.add(kit.box(0.15, 0.24, 0.09, 0.03), black, bow, -0.06, 0.26)
-  kit.add(kit.box(0.14, 0.09, 0.07, 0.03), '#5b2a14', bow, -0.06, 2.93)
-  return root
-}
 
 function snowDome(kit: Kit, parent: THREE.Object3D) {
   const root = kit.group(parent)
@@ -169,13 +95,13 @@ export function create(canvas: HTMLCanvasElement, options: VariantOptions): Vari
   dome.scale.setScalar(0.8)
 
   // 押せる物
-  const violinRoot = violin(kit, scene)
-  violinRoot.position.set(-4.4, 0, 0)
+  const violinRoot = violinOnStand(kit, scene)
+  violinRoot.position.set(-4.5, 0, 0.1)
   violinRoot.rotation.y = 0.18
   const toy = kit.group(scene, 2.2, 0, 3)
   pipeOperator(kit, toy).scale.setScalar(0.7)
   const items = [
-    { root: violinRoot, base: 1.15, turn: 0.18, sway: 0.14, lift: 0 },
+    { root: violinRoot, base: 1.5, turn: 0.18, sway: 0.14, lift: 0 },
     { root: laptop, base: 1, turn: 0, sway: 0, lift: 0 },
     { root: toy, base: 1, turn: 0, sway: 0.25, lift: 0 },
   ]
