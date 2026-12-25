@@ -291,10 +291,10 @@ footer a {
   background: var(--bg);
 }
 .v-stage {
-  --ink: #fff3e0;
+  --ink: #f3f6fc;
   --focus: #ffc629;
-  --bg: #4a1420;
-  --panel: #4a1420;
+  --bg: #202a40;
+  --panel: #202a40;
 }
 .v-desk {
   --bg: #f6cdb4;

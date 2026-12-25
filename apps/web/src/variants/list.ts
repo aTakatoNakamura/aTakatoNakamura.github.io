@@ -11,7 +11,7 @@ interface Variant {
 export const VARIANTS: Record<string, Variant> = {
   stage: {
     name: 'ステージ',
-    hint: '話を選ぶと、スクリーンと舞台セットが替わります。',
+    hint: '話を選ぶと、スクリーンと舞台の小道具が替わります。',
     initial: 3,
     load: () => import('./stage'),
   },

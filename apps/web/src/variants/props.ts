@@ -151,9 +151,17 @@ export const SCREENS = [
   { text: ['その CSP、', 'ちゃんと効いてる？'], color: INK, background: '#ffd95c' },
 ]
 
-export function person(kit: Kit, parent: THREE.Object3D, shirt: string, x: number, y: number, z: number) {
+export function person(
+  kit: Kit,
+  parent: THREE.Object3D,
+  shirt: string,
+  x: number,
+  y: number,
+  z: number,
+  hair: string,
+) {
   const root = kit.group(parent, x, y, z)
   kit.add(new THREE.CapsuleGeometry(0.32, 0.5, 8, 20), shirt, root, 0, 0.57)
-  kit.add(new THREE.SphereGeometry(0.27, 24, 16), INK, root, 0, 1.4)
+  kit.add(new THREE.SphereGeometry(0.27, 24, 16), hair, root, 0, 1.4)
   return root
 }
