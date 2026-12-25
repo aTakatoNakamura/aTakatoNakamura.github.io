@@ -9,14 +9,13 @@ export const RED = '#e8412c'
 export const YELLOW = '#ffc629'
 
 export interface VariantHandle {
-  select?(index: number | null): void
-  action?(name: string): void
+  select(index: number): void
   setPaused(paused: boolean): void
   dispose(): void
 }
 
 export interface VariantOptions {
-  selected: number | null
+  selected: number
   paused: boolean
   onSelect(index: number): void
 }
@@ -34,8 +33,6 @@ interface KitOptions {
   background: string
   view: View
   paused: boolean
-  /** side: 文字の反対側に絵を置く / top: 画面の上側に絵を置く */
-  layout?: 'side' | 'top'
 }
 
 export type Kit = ReturnType<typeof createKit>
@@ -172,17 +169,16 @@ export function createKit(canvas: HTMLCanvasElement, options: KitOptions) {
     const height = canvas.clientHeight
     if (!width || !height) return
     const narrow = width < 800
-    const onTop = options.layout === 'top' || narrow
     renderer.setPixelRatio(Math.min(devicePixelRatio, narrow ? 1.5 : 2))
     renderer.setSize(width, height, false)
     camera.aspect = width / height
-    const share = narrow ? 0.5 : 0.6
-    area = onTop ? { width, height: height * share } : { width: width * 0.57, height }
+    // 狭い画面では絵を上半分に、広い画面では文字の反対側に置く
+    area = narrow ? { width, height: height * 0.5 } : { width: width * 0.57, height }
     camera.setViewOffset(
       width,
       height,
-      onTop ? 0 : -width * 0.21,
-      onTop ? (height * (1 - share)) / 2 : 0,
+      narrow ? 0 : -width * 0.21,
+      narrow ? height * 0.25 : 0,
       width,
       height,
     )
@@ -218,7 +214,7 @@ export function createKit(canvas: HTMLCanvasElement, options: KitOptions) {
   // ---- クリック ----
   const raycaster = new THREE.Raycaster()
   const targets: { object: THREE.Object3D; onClick: () => void }[] = []
-  const aim = (event: MouseEvent) => {
+  const pick = (event: MouseEvent) => {
     raycaster.setFromCamera(
       new THREE.Vector2(
         (event.clientX / canvas.clientWidth) * 2 - 1,
@@ -226,10 +222,6 @@ export function createKit(canvas: HTMLCanvasElement, options: KitOptions) {
       ),
       camera,
     )
-    return raycaster
-  }
-  const pick = (event: MouseEvent) => {
-    aim(event)
     let hit: THREE.Object3D | null =
       raycaster.intersectObjects(targets.map((t) => t.object))[0]?.object ?? null
     while (hit) {
@@ -261,15 +253,11 @@ export function createKit(canvas: HTMLCanvasElement, options: KitOptions) {
   let lastFrame = performance.now()
   return {
     scene,
-    camera,
-    canvas,
-    signal,
     solid,
     add,
     box,
     group,
     label,
-    aim,
     damp,
     setPaused(next: boolean) {
       paused = next

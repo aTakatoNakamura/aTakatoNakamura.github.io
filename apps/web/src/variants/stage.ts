@@ -32,7 +32,7 @@ export function create(canvas: HTMLCanvasElement, options: VariantOptions): Vari
 
   const screenGroup = kit.group(scene, 0, 4.15, -2.9)
   kit.add(kit.box(7.4, 4.3, 0.25, 0.1), INK, screenGroup)
-  const first = SCREENS[options.selected ?? 3]
+  const first = SCREENS[options.selected]
   const screen = kit.label(screenGroup, 7, 3.9, first.text, first.color, first.background)
   screen.mesh.position.z = 0.14
 
@@ -89,9 +89,9 @@ export function create(canvas: HTMLCanvasElement, options: VariantOptions): Vari
     scene.add(light)
   }
 
-  let selected = options.selected ?? 3
-  const select = (index: number | null) => {
-    if (index === null || index === selected) return
+  let selected = options.selected
+  const select = (index: number) => {
+    if (index === selected) return
     selected = index
     const { text, color, background } = SCREENS[index]
     screen.set(text, color, background)

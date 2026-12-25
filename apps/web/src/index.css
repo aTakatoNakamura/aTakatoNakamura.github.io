@@ -299,9 +299,6 @@ footer a {
 .v-desk {
   --bg: #f6cdb4;
 }
-.v-name {
-  --bg: #ffcf33;
-}
 .variant h1 {
   font-size: clamp(34px, 3.8vw, 56px);
 }
@@ -378,36 +375,6 @@ footer a {
   background: color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
-/* 名前のページは3Dが上、一覧が下 */
-.v-name section {
-  align-items: flex-end;
-  padding-top: 60svh;
-}
-.v-name .copy {
-  width: 100%;
-}
-.v-name h1 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-.v-name.failed h1 {
-  position: static;
-  width: auto;
-  height: auto;
-  clip-path: none;
-}
-.v-name .list-title {
-  margin-top: 0;
-}
-.v-name .talks {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 28px;
-}
-
 @media (max-width: 799px) {
   .variant .copy {
     width: 100%;
@@ -415,8 +382,5 @@ footer a {
   }
   .variant section {
     padding-top: 50svh;
-  }
-  .v-name .talks {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

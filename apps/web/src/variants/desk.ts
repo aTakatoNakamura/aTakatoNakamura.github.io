@@ -61,7 +61,7 @@ export function create(canvas: HTMLCanvasElement, options: VariantOptions): Vari
   const lid = kit.group(laptop, 0, 0.15, -0.85)
   lid.rotation.x = -0.2
   kit.add(kit.box(4.7, 3, 0.14, 0.07), INK, lid, 0, 1.5)
-  let selected = options.selected ?? 0
+  let selected = options.selected
   const first = SCREENS[selected]
   const screen = kit.label(lid, 4.4, 2.7, first.text, first.color, first.background)
   screen.mesh.position.set(0, 1.5, 0.08)
@@ -116,7 +116,6 @@ export function create(canvas: HTMLCanvasElement, options: VariantOptions): Vari
   })
   return {
     select(index) {
-      if (index === null) return
       selected = index
       const { text, color, background } = SCREENS[index]
       screen.set(text, color, background)

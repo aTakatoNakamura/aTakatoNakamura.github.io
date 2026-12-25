@@ -8,9 +8,8 @@ import { VARIANTS } from './variants/list'
 const newestFirst = TALKS.map((talk, index) => ({ talk, index })).reverse()
 
 interface ListProps {
-  selected: number | null
-  /** なければ、題名をそのままリンクにする */
-  onSelect?: (index: number) => void
+  selected: number
+  onSelect: (index: number) => void
 }
 
 function TalkList({ selected, onSelect }: ListProps) {
@@ -19,35 +18,22 @@ function TalkList({ selected, onSelect }: ListProps) {
       <h2 className="list-title">登壇・勉強会</h2>
       <ul className="talks">
         {newestFirst.map(({ talk, index }) => {
-          const text = (
-            <>
-              <span className="talk-title">{talk.title}</span>
-              <span className="talk-meta">
-                {talk.date} {talk.event ?? talk.kind}
-              </span>
-            </>
-          )
           return (
             <li key={talk.href}>
-              {onSelect ? (
-                <>
-                  <button
-                    type="button"
-                    className="talk"
-                    aria-pressed={index === selected}
-                    onClick={() => onSelect(index)}
-                  >
-                    {text}
-                  </button>
-                  {index === selected && (
-                    <a className="slides" href={talk.href} target="_blank" rel="noreferrer">
-                      スライドを見る
-                    </a>
-                  )}
-                </>
-              ) : (
-                <a href={talk.href} target="_blank" rel="noreferrer">
-                  {text}
+              <button
+                type="button"
+                className="talk"
+                aria-pressed={index === selected}
+                onClick={() => onSelect(index)}
+              >
+                <span className="talk-title">{talk.title}</span>
+                <span className="talk-meta">
+                  {talk.date} {talk.event ?? talk.kind}
+                </span>
+              </button>
+              {index === selected && (
+                <a className="slides" href={talk.href} target="_blank" rel="noreferrer">
+                  スライドを見る
                 </a>
               )}
             </li>
@@ -69,7 +55,7 @@ function AboutList({ selected, onSelect }: ListProps) {
               type="button"
               className="talk"
               aria-expanded={index === selected}
-              onClick={() => onSelect?.(index)}
+              onClick={() => onSelect(index)}
             >
               <span className="talk-title">{item.title}</span>
               <span className="talk-meta">{item.kind}</span>
@@ -115,7 +101,7 @@ export default function VariantPage({ id }: { id: string }) {
 
   useEffect(() => {
     latest.current = { selected, paused }
-    handleRef.current?.select?.(selected)
+    handleRef.current?.select(selected)
     handleRef.current?.setPaused(paused)
   }, [selected, paused])
 
@@ -140,7 +126,6 @@ export default function VariantPage({ id }: { id: string }) {
     }
   }, [variant])
 
-  const isName = id === 'name'
   return (
     <div className={`app variant v-${id} ${status}`}>
       <canvas ref={canvasRef} className="stage" aria-hidden="true" />
@@ -153,25 +138,13 @@ export default function VariantPage({ id }: { id: string }) {
             {id === 'desk' ? (
               <AboutList selected={selected} onSelect={setSelected} />
             ) : (
-              <TalkList selected={selected} onSelect={isName ? undefined : setSelected} />
+              <TalkList selected={selected} onSelect={setSelected} />
             )}
             {status !== 'failed' && (
               <div className="controls">
-                {isName && (
-                  <>
-                    <button type="button" onClick={() => handleRef.current?.action?.('scatter')}>
-                      崩す
-                    </button>
-                    <button type="button" onClick={() => handleRef.current?.action?.('reset')}>
-                      並べ直す
-                    </button>
-                  </>
-                )}
-                {!isName && (
-                  <button type="button" className="quiet" onClick={() => setPaused((p) => !p)}>
-                    {paused ? '動かす' : '動きを止める'}
-                  </button>
-                )}
+                <button type="button" className="quiet" onClick={() => setPaused((p) => !p)}>
+                  {paused ? '動かす' : '動きを止める'}
+                </button>
               </div>
             )}
           </div>

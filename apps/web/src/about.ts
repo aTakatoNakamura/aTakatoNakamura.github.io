@@ -23,9 +23,6 @@ export const ABOUT: AboutItem[] = [
     title: '触って遊べるもの',
     kind: '実験',
     body: 'このサイトを作る途中でできた、3Dの小ネタです。',
-    links: [
-      { label: 'パイプに値を流す', href: '/?v=pipe' },
-      { label: '名前を投げる', href: '/?v=name' },
-    ],
+    links: [{ label: 'パイプに値を流す', href: '/?v=pipe' }],
   },
 ]
